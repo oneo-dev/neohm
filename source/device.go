@@ -162,7 +162,7 @@ func (a *application) devicePage(cx *core.Scope, entityID string, radius func() 
 		},
 	}
 
-	return pageFrame(cx, radius, windowDrag, scrollRef, header, content)
+	return pageFrame(cx, entityID, radius, windowDrag, scrollRef, header, content)
 }
 
 func levelText(msgs locales.Messages, name string) string {

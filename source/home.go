@@ -89,6 +89,7 @@ const (
 
 func (a *application) homePage(cx *core.Scope, radius func() core.Points, windowDrag bool) core.Node {
 	scrollRef := &core.Ref{}
+	a.homeScroll = scrollRef
 	header := pageHeader(
 		func() string { return locales.AppName(cx) },
 		a.settingsButton(cx),
@@ -144,7 +145,7 @@ func (a *application) homePage(cx *core.Scope, radius func() core.Points, window
 			return a.homeListView(cx, scrollRef)
 		}
 	})
-	return pageFrame(cx, radius, windowDrag, scrollRef, header, content)
+	return pageFrame(cx, "home", radius, windowDrag, scrollRef, header, content)
 }
 
 func (a *application) homeListView(cx *core.Scope, scrollRef *core.Ref) core.Node {

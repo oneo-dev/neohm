@@ -1,6 +1,6 @@
 ### Changed
 
-- Show the color picker over blurred glass on Windows 11 and Linux desktops that blur popups. (#15 by @oneo-me)
+- Blur what is behind menus and the color picker on Windows 11 and supporting Linux desktops. (#15 by @oneo-me)
 
 ### Fixed
 

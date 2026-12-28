@@ -329,6 +329,46 @@ func TestHomeKeepsScroll(t *testing.T) {
 	}
 }
 
+// A page shown in place of another starts at its own offset, not the last page's.
+func TestPagesKeepOwnScroll(t *testing.T) {
+	a := demoApp(t)
+	app := startPanel(t, a, 400)
+	offset := func(content string) core.Points {
+		t.Helper()
+		v := app.Find("text:" + content)
+		for v != nil && v.Kind != nsgotest.KindScroll {
+			v = v.Parent
+		}
+		if v == nil {
+			t.Fatalf("%q is in no scroll view", content)
+		}
+		return v.Offset.Y
+	}
+
+	app.Scroll("text:Living Room", 120)
+	home := offset("Living Room") // a real drag may land a point off
+	if home < 100 {
+		t.Fatalf("home scroll=%v want about 120", home)
+	}
+	post(app, func() { a.openDevice("light.ceiling") })
+	if got := offset("100%"); got != 0 {
+		t.Fatalf("device page starts at %v", got)
+	}
+	app.Scroll("text:100%", 60)
+	post(app, func() { a.openDevice("light.lamp") })
+	if got := offset("Off"); got != 0 {
+		t.Fatalf("next device page starts at %v", got)
+	}
+	app.Key("escape")
+	if got := offset("Living Room"); got != home {
+		t.Fatalf("back to home at %v want %v", got, home)
+	}
+	post(app, func() { a.resetPanel() })
+	if got := offset("Living Room"); got != 0 || a.homeScrollY != 0 {
+		t.Fatalf("reset home at %v, saved %v", got, a.homeScrollY)
+	}
+}
+
 func TestArrangeHome(t *testing.T) {
 	a := demoApp(t)
 	app := startPanel(t, a, 900)
@@ -1235,14 +1275,12 @@ func TestSnapshot(t *testing.T) {
 		t.Fatal(err)
 	}
 	post(app, func() {
-		a.homeScrollY = 140
-		a.bumpNav()
+		a.homeScroll.ScrollTo(core.Point{Y: 140}, false)
 	})
 	write("home-scrolled.png")
 	post(app, func() {
-		a.homeScrollY = 0
+		a.homeScroll.ScrollTo(core.Point{}, false)
 		a.toggleArea("living_room")
-		a.bumpNav()
 	})
 	write("home-collapsed.png")
 	post(app, func() {
@@ -1319,8 +1357,7 @@ func TestSnapshot(t *testing.T) {
 		}
 	}
 
-	// Render the Color Picker popover contents in-window so native pixels can be inspected
-	// (macOS hosts BeyondWindow popovers in a separate child NSPanel excluded from single-window capture).
+	// Render the Color Picker popover contents in-window so native pixels can be inspected.
 	aPicker := demoApp(t)
 	appPicker := nsgotest.Start(t, func(cx *core.Scope) core.Node {
 		cx.SetTheme(neohmTheme())
