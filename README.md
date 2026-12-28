@@ -28,8 +28,8 @@
 </p>
 
 <p align="center">
-  <img src="website/src/assets/screens/en/home.webp" alt="Devices grouped by room" width="360">
-  <img src="website/src/assets/screens/en/panel.webp" alt="Air conditioner controls" width="360">
+  <img src="docs/images/en/home.webp" alt="Devices grouped by room" width="360">
+  <img src="docs/images/en/panel.webp" alt="Air conditioner controls" width="360">
 </p>
 
 ## Features
@@ -105,14 +105,7 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code and [AGENTS.md](AGE
 
 ### Website
 
-The landing page needs [Bun](https://bun.sh). Pushing changes under `website/` to `main` deploys it to GitHub Pages.
-
-```sh
-cd website
-bun install       # once
-bun run dev       # local preview
-bun run build     # static site in dist
-```
+The website is at [apps.oneo.me/neohm](https://apps.oneo.me/neohm/). `website/` holds only the static pages that redirect its old address there, and pushing changes to them to `main` deploys them to GitHub Pages.
 
 ### Releasing
 
