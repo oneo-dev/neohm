@@ -28,8 +28,8 @@ func (a *application) settingsPage(cx *core.Scope, radius func() core.Points, wi
 			Variant:   ui.IconButtonFilled,
 			Size:      36,
 			IconSize:  18,
-			Fill:      ui.Fixed(rgba(255, 255, 255, 0.08)),
-			Tint:      ui.Fixed(ink),
+			Fill:      func() core.Color { return rgba(255, 255, 255, 0.08) },
+			Tint:      func() core.Color { return ink },
 			OnPress:   func() { a.closeSettings() },
 		},
 	)
@@ -52,7 +52,7 @@ func (a *application) settingsPage(cx *core.Scope, radius func() core.Points, wi
 			CardStyle: settingsCardStyle(),
 			Children: []core.Node{
 				ui.FormRow{
-					Leading:      badge(cx, lucide.LogOut, ui.Fixed(danger)),
+					Leading:      badge(cx, lucide.LogOut, func() core.Color { return danger }),
 					LeadingWidth: badgeSize,
 					TitleFunc:    func() string { return locales.Quit(cx) },
 					Variant:      ui.FormRowDanger,
@@ -132,7 +132,7 @@ func (a *application) connectionGroup(cx *core.Scope) core.Node {
 				a.saveConnection,
 			),
 			ui.FormRow{
-				Leading:      badge(cx, lucide.Link, ui.Fixed(accent)),
+				Leading:      badge(cx, lucide.Link, func() core.Color { return accent }),
 				LeadingWidth: badgeSize,
 				TitleFunc:    func() string { return locales.Connect(cx) },
 				Variant:      ui.FormRowAccent,
@@ -180,7 +180,7 @@ func (a *application) languageRow(cx *core.Scope) core.Node {
 		return locales.In(a.config.Language).LanguageName()
 	}
 	return ui.FormRow{
-		Leading:      badge(cx, lucide.Languages, ui.Fixed(lavender)),
+		Leading:      badge(cx, lucide.Languages, func() core.Color { return lavender }),
 		LeadingWidth: badgeSize,
 		TitleFunc:    func() string { return locales.Language(cx) },
 		MinHeight:    54,
@@ -256,7 +256,7 @@ func (a *application) openAtLoginRow(cx *core.Scope) core.Node {
 		return inkMuted
 	}
 	return ui.FormRow{
-		Leading:      badge(cx, lucide.Power, ui.Fixed(green)),
+		Leading:      badge(cx, lucide.Power, func() core.Color { return green }),
 		LeadingWidth: badgeSize,
 		TitleFunc:    func() string { return locales.OpenAtLogin(cx) },
 		MinHeight:    54,
@@ -300,7 +300,7 @@ func fieldRow(
 	submit func(),
 ) core.Node {
 	return ui.FormRow{
-		Leading:      badge(cx, icon, ui.Fixed(color)),
+		Leading:      badge(cx, icon, func() core.Color { return color }),
 		LeadingWidth: badgeSize,
 		TitleFunc:    title,
 		TitleStyle:   core.Style{FontSize: 12, FontWeight: core.FontWeightSemibold, Color: inkMuted},

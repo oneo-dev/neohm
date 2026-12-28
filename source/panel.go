@@ -163,8 +163,8 @@ func (a *application) backButton(cx *core.Scope) core.Node {
 		Variant:   ui.IconButtonFilled,
 		Size:      headerButton,
 		IconSize:  18,
-		Fill:      ui.Fixed(rgba(255, 255, 255, 0.08)),
-		Tint:      ui.Fixed(ink),
+		Fill:      func() core.Color { return rgba(255, 255, 255, 0.08) },
+		Tint:      func() core.Color { return ink },
 		OnPress:   func() { a.closeDevice() },
 	}
 }

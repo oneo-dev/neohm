@@ -13,6 +13,10 @@ apple:
     LSUIElement: true
     NSLocalNetworkUsageDescription: "NeoHM connects to Home Assistant on your local network."
 
+# Ad hoc: installed copies refuse an update whose signature does not verify.
+sign:
+  identity: "-"
+
 linux:
   summary: "Control your Home Assistant devices"
   categories: [Utility]

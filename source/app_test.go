@@ -115,9 +115,10 @@ func startPanel(t *testing.T, a *application, h core.Points, extra ...nsgotest.O
 	opts := append([]nsgotest.Option{
 		nsgotest.Size(panelWidth, h),
 		nsgotest.Environment(core.Environment{
-			OS:     core.OSMacOS,
-			Idiom:  core.IdiomDesktop,
-			Locale: "en",
+			OS:             core.OSMacOS,
+			Idiom:          core.IdiomDesktop,
+			Locale:         "en",
+			PopupMaterials: true,
 		}),
 	}, extra...)
 	return nsgotest.Start(t, a.panelRoot, opts...)
@@ -1364,9 +1365,10 @@ func TestSnapshot(t *testing.T) {
 			},
 		}
 	}, nsgotest.Size(panelWidth, 340), nsgotest.Environment(core.Environment{
-		OS:     core.OSMacOS,
-		Idiom:  core.IdiomDesktop,
-		Locale: "en",
+		OS:             core.OSMacOS,
+		Idiom:          core.IdiomDesktop,
+		Locale:         "en",
+		PopupMaterials: true,
 	}))
 	if err := os.WriteFile(filepath.Join(dir, "color-picker-card.png"), appPicker.CapturePNG(), 0o644); err != nil {
 		t.Fatal(err)

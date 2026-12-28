@@ -63,6 +63,7 @@ func init() {
 			"commandLoading":            "불러오는 중…",
 			"commandList":               "명령",
 			"breadcrumbsMore":           "더 보기",
+			"sheetGrabber":              "시트 크기",
 			"emojiPicker":               "이모지 선택기",
 			"emojiSearch":               "이모지 검색",
 			"emojiSearchPlaceholder":    "이모지 검색…",
@@ -85,6 +86,15 @@ func init() {
 			"emojiCategoryObjects":      "사물",
 			"emojiCategorySymbols":      "기호",
 			"emojiCategoryFlags":        "깃발",
+			"editCut":                   "오려두기",
+			"editCopy":                  "복사하기",
+			"editPaste":                 "붙여넣기",
+			"editSelectAll":             "모두 선택",
+			"splitViewShowSidebar":      "사이드바 보기",
+			"splitViewHideSidebar":      "사이드바 가리기",
+			"richEditorDetails":         "세부 정보",
+			"richEditorMoveBlock":       "드래그하여 블록 이동",
+			"resizeHandle":              "크기 조절",
 		},
 		SortBy: func(column string) string {
 			return column + " 기준으로 정렬"
@@ -133,6 +143,15 @@ func init() {
 			}
 			return b.String()
 		},
+		ResizeColumn: func(column string) string {
+			return column + " 열 크기 조절"
+		},
+		EditorFoldLine: func(line int) string {
+			return i18n.FormatNumber("ko", float64(line)) + "번째 줄 접기"
+		},
+		EditorUnfoldLine: func(line int) string {
+			return i18n.FormatNumber("ko", float64(line)) + "번째 줄 펼치기"
+		},
 	})
 	textviewlocales.Supply("ko", textviewlocales.Translation{
 		Texts: map[string]string{
@@ -141,94 +160,111 @@ func init() {
 			"alertImportant": "중요",
 			"alertWarning":   "경고",
 			"alertCaution":   "주의",
+			"openLink":       "링크 열기",
+			"copyLink":       "링크 복사",
 		},
 	})
 	desktoplocales.Supply("ko", desktoplocales.Translation{
 		Texts: map[string]string{
-			"edit":                           "편집",
-			"window":                         "윈도우",
-			"about":                          "정보",
-			"hide":                           "가리기",
-			"hideOthers":                     "기타 가리기",
-			"showAll":                        "모두 보기",
-			"quit":                           "종료",
-			"undo":                           "실행 취소",
-			"redo":                           "실행 복귀",
-			"cut":                            "오려두기",
-			"copy":                           "복사하기",
-			"paste":                          "붙여넣기",
-			"delete":                         "삭제",
-			"selectAll":                      "모두 선택",
-			"minimize":                       "최소화",
-			"zoom":                           "확대/축소",
-			"toggleFullScreen":               "전체 화면 전환",
-			"enterFullScreen":                "전체 화면 시작",
-			"exitFullScreen":                 "전체 화면 종료",
-			"close":                          "닫기",
-			"cancel":                         "취소",
-			"ok":                             "확인",
-			"scanCode":                       "코드 스캔",
-			"takePhoto":                      "사진 찍기",
-			"guideDragHint":                  "드래그",
-			"permissionAccessibility":        "손쉬운 사용",
-			"permissionDeviceControl":        "기기 제어 및 데이터 접근",
-			"permissionScreenRecording":      "화면 기록",
-			"permissionScreenAudioRecording": "화면 및 시스템 오디오 녹음",
-			"permissionInputMonitoring":      "입력 모니터링",
-			"permissionFullDiskAccess":       "전체 디스크 접근 권한",
-			"permissionAppManagement":        "앱 관리",
-			"permissionDeveloperTools":       "개발자 도구",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "미디어 및 Apple Music",
-			"authSessionDone":                "이 페이지를 닫고 앱으로 돌아갈 수 있습니다.",
-			"pasteAndMatchStyle":             "붙여넣고 스타일 일치시키기",
-			"startSpeaking":                  "말하기 시작",
-			"stopSpeaking":                   "말하기 중단",
-			"bringAllToFront":                "모두 앞으로 가져오기",
-			"checkForUpdates":                "업데이트 확인…",
-			"services":                       "서비스",
-			"help":                           "도움말",
-			"roleLink":                       "링크",
-			"roleTab":                        "탭",
-			"roleSearchBox":                  "검색 상자",
-			"roleStatus":                     "상태",
-			"roleMenu":                       "메뉴",
-			"roleMenuItem":                   "메뉴 항목",
-			"roleDialog":                     "대화 상자",
-			"roleAlert":                      "경고",
-			"roleTable":                      "표",
-			"roleGrid":                       "그리드",
-			"roleRow":                        "행",
-			"roleColumnHeader":               "열 머리글",
-			"roleCell":                       "셀",
-			"roleTreeGrid":                   "트리 그리드",
-			"roleRowHeader":                  "행 머리글",
-			"roleSpinButton":                 "스핀 버튼",
-			"roleListBox":                    "목록 상자",
-			"roleOption":                     "옵션",
-			"roleComboBox":                   "콤보 상자",
-			"roleGroup":                      "그룹",
-			"roleRegion":                     "영역",
-			"roleNavigation":                 "탐색",
-			"roleTree":                       "트리",
-			"roleTreeItem":                   "트리 항목",
-			"roleToolbar":                    "도구 막대",
-			"statePartiallyChecked":          "부분 선택됨",
-			"stateExpanded":                  "펼쳐짐",
-			"stateCollapsed":                 "접힘",
-			"statePressed":                   "눌림",
-			"stateBusy":                      "사용 중",
-			"spokenSeparator":                ", ",
-			"keyEnter":                       "Enter",
-			"keyEscape":                      "Esc",
-			"keyTab":                         "Tab",
-			"keyBackspace":                   "Backspace",
-			"keyDelete":                      "Del",
-			"keyHome":                        "Home",
-			"keyEnd":                         "End",
-			"keyPageUp":                      "PgUp",
-			"keyPageDown":                    "PgDn",
-			"keySpace":                       "Space",
+			"edit":                    "편집",
+			"window":                  "윈도우",
+			"about":                   "정보",
+			"hide":                    "가리기",
+			"hideOthers":              "기타 가리기",
+			"showAll":                 "모두 보기",
+			"quit":                    "종료",
+			"undo":                    "실행 취소",
+			"redo":                    "실행 복귀",
+			"cut":                     "오려두기",
+			"copy":                    "복사하기",
+			"paste":                   "붙여넣기",
+			"delete":                  "삭제",
+			"selectAll":               "모두 선택",
+			"minimize":                "최소화",
+			"zoom":                    "확대/축소",
+			"toggleFullScreen":        "전체 화면 전환",
+			"enterFullScreen":         "전체 화면 시작",
+			"exitFullScreen":          "전체 화면 종료",
+			"close":                   "닫기",
+			"cancel":                  "취소",
+			"ok":                      "확인",
+			"scanCode":                "코드 스캔",
+			"takePhoto":               "사진 찍기",
+			"guideDragHint":           "드래그",
+			"guidePickerCopy":         "앱 경로 복사",
+			"guidePickerCopied":       "복사됨",
+			"guidePickerFailed":       "복사 실패",
+			"guidePickerPaste":        "선택 창에서 ⇧⌘G를 누르고 붙여넣으세요.",
+			"permissionAccessibility": "손쉬운 사용",
+			"permissionDeviceControl": "기기 제어 및 데이터 접근",
+			"permissionSystemAndAppProtectionOverride": "시스템 및 앱 보호 재정의",
+			"permissionScreenRecording":                "화면 기록",
+			"permissionScreenAudioRecording":           "화면 및 시스템 오디오 녹음",
+			"permissionInputMonitoring":                "입력 모니터링",
+			"permissionFullDiskAccess":                 "전체 디스크 접근 권한",
+			"permissionAppManagement":                  "앱 관리",
+			"permissionDeveloperTools":                 "개발자 도구",
+			"permissionBluetooth":                      "Bluetooth",
+			"permissionMediaLibrary":                   "미디어 및 Apple Music",
+			"authSessionDone":                          "이 페이지를 닫고 앱으로 돌아갈 수 있습니다.",
+			"pasteAndMatchStyle":                       "붙여넣고 스타일 일치시키기",
+			"startSpeaking":                            "말하기 시작",
+			"stopSpeaking":                             "말하기 중단",
+			"bringAllToFront":                          "모두 앞으로 가져오기",
+			"checkForUpdates":                          "업데이트 확인…",
+			"services":                                 "서비스",
+			"help":                                     "도움말",
+			"file":                                     "파일",
+			"view":                                     "보기",
+			"speech":                                   "말하기",
+			"roleLink":                                 "링크",
+			"roleTab":                                  "탭",
+			"roleTabPanel":                             "탭 패널",
+			"roleSearchBox":                            "검색 상자",
+			"roleStatus":                               "상태",
+			"roleMenu":                                 "메뉴",
+			"roleMenuItem":                             "메뉴 항목",
+			"roleDialog":                               "대화 상자",
+			"roleAlert":                                "경고",
+			"roleTable":                                "표",
+			"roleGrid":                                 "그리드",
+			"roleRow":                                  "행",
+			"roleColumnHeader":                         "열 머리글",
+			"roleCell":                                 "셀",
+			"roleTreeGrid":                             "트리 그리드",
+			"roleRowHeader":                            "행 머리글",
+			"roleSpinButton":                           "스핀 버튼",
+			"roleListBox":                              "목록 상자",
+			"roleOption":                               "옵션",
+			"roleComboBox":                             "콤보 상자",
+			"roleGroup":                                "그룹",
+			"roleRegion":                               "영역",
+			"roleNavigation":                           "탐색",
+			"roleTree":                                 "트리",
+			"roleTreeItem":                             "트리 항목",
+			"roleToolbar":                              "도구 막대",
+			"statePartiallyChecked":                    "부분 선택됨",
+			"stateExpanded":                            "펼쳐짐",
+			"stateCollapsed":                           "접힘",
+			"statePressed":                             "눌림",
+			"stateBusy":                                "사용 중",
+			"stateCurrent":                             "현재 항목",
+			"stateCurrentPage":                         "현재 페이지",
+			"stateCurrentStep":                         "현재 단계",
+			"stateCurrentLocation":                     "현재 위치",
+			"stateCurrentDate":                         "현재 날짜",
+			"stateCurrentTime":                         "현재 시간",
+			"spokenSeparator":                          ", ",
+			"keyEnter":                                 "Enter",
+			"keyEscape":                                "Esc",
+			"keyTab":                                   "Tab",
+			"keyBackspace":                             "Backspace",
+			"keyDelete":                                "Del",
+			"keyHome":                                  "Home",
+			"keyEnd":                                   "End",
+			"keyPageUp":                                "PgUp",
+			"keyPageDown":                              "PgDn",
+			"keySpace":                                 "Space",
 		},
 		AboutApp: func(app string) string {
 			return app + "에 관하여"
@@ -242,6 +278,30 @@ func init() {
 		GuideDrag: func(app string, permission string) string {
 			return permission + " 권한을 허용하려면 " + app + "을(를) 위 목록으로 드래그하세요."
 		},
+		GuidePickerAccessibility: func(app string) string {
+			return "시스템 및 앱 보호 재정의에서 +를 클릭하세요. 최근 요청됨에서 " + app + "을(를) 선택하거나 앱 선택…을 클릭하세요."
+		},
+		GuidePickerAppManagement: func(app string) string {
+			return "앱 관리에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerBluetooth: func(app string) string {
+			return "Bluetooth에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerDeveloperTools: func(app string) string {
+			return "개발자 도구에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerFullDiskAccess: func(app string) string {
+			return "필요하면 전체 디스크 접근 권한을 여세요. " + app + "을(를) 선택하거나 +를 클릭하여 추가하세요."
+		},
+		GuidePickerInputMonitoring: func(app string) string {
+			return "입력 모니터링에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerMediaLibrary: func(app string) string {
+			return "미디어 및 Apple Music에서 " + app + "을(를) 켜세요. 목록에 없으면 +를 클릭하여 추가하세요."
+		},
+		GuidePickerScreenRecording: func(app string) string {
+			return "화면을 기록하려면 위쪽 목록에서 " + app + "을(를) 켜세요. 목록에 없으면 위쪽 +를 클릭하여 추가하세요."
+		},
 		RoleHeadingLevel: func(level string) string {
 			return "제목 수준 " + level
 		},
@@ -251,10 +311,11 @@ func init() {
 	})
 	mobilelocales.Supply("ko", mobilelocales.Translation{
 		Texts: map[string]string{
-			"tabBadgeNew":   "신규",
-			"shareTooLarge": "한 번에 공유하기에 항목이 너무 많습니다. 더 적거나 작은 항목을 공유하세요.",
-			"shareDone":     "완료",
-			"shareCancel":   "취소",
+			"tabBadgeNew":    "신규",
+			"headerBadgeNew": "새 항목",
+			"shareTooLarge":  "한 번에 공유하기에 항목이 너무 많습니다. 더 적거나 작은 항목을 공유하세요.",
+			"shareDone":      "완료",
+			"shareCancel":    "취소",
 		},
 		ShareSaved: func(app string) string {
 			return "저장됨. 계속하려면 " + app + "을(를) 여세요."
@@ -537,55 +598,380 @@ var keyOfText = [numTexts]string{
 	"updateDownload",
 }
 
-// textsEn are the messages without arguments in en.
-var textsEn = i18n.NewTexts("NeoHM connects to Home Assistant on your local network.NeoHMEnglishNo devicesHome Assistant has no devices to show here.RoomPowerEco ModeModeFan speedSleepAirflowBackOnOffLower temperatureRaise temperatureTarget temperatureOfflineUnavailableOtherPinnedPin to TopUnpinOptionChoose a colorColorColor temperatureSettings…SettingsClose SettingsQuit NeoHMOpen panelHome AssistantAddressAccess tokenCreate a long-lived token in your Home Assistant profile.GeneralLanguageSystemOpen at loginStarts NeoHM when you log in.NeoHM couldn't change whether it opens at login.ConnectConnecting…Connect Home AssistantEnter your Home Assistant address and an access token to see your devices.Home Assistant rejected the access token.Home Assistant could not be reached.Preferences could not be saved.Preferences could not be read.The menu bar icon could not be created.The tray icon could not be created.Check for UpdatesChecking for updates…NeoHM is up to dateThis copy can't update itselfMove NeoHM to the Applications folder to get updates.Install NeoHM with its installer to get updates.Install NeoHM with install.sh to get updates.Couldn't check for updatesCouldn't install the updateTry AgainInstall and RelaunchNeoHM relaunches once it's installed.UpdatesCheck automaticallyWith the switch on, NeoHM checks once a day and lets you know when a new version is out.Open Settings to install it.Settings, an update is availableDownload Update",
-	[]uint16{
-		55, 5, 7, 10, 43, 4, 5, 8, 4, 9, 5, 7, 4, 2, 3, 17,
-		17, 18, 7, 11, 5, 6, 10, 5, 6, 14, 5, 17, 11, 8, 14, 10,
-		10, 14, 7, 12, 57, 7, 8, 6, 13, 29, 48, 7, 13, 22, 74, 41,
-		36, 31, 30, 39, 35, 17, 23, 19, 29, 53, 48, 45, 26, 27, 9, 20,
-		37, 7, 19, 88, 28, 32, 15,
-	})
+// textsEn are the messages without arguments in en, one a line.
+var textsEn = i18n.NewTextLines(`
+NeoHM connects to Home Assistant on your local network.
+NeoHM
+English
+No devices
+Home Assistant has no devices to show here.
+Room
+Power
+Eco Mode
+Mode
+Fan speed
+Sleep
+Airflow
+Back
+On
+Off
+Lower temperature
+Raise temperature
+Target temperature
+Offline
+Unavailable
+Other
+Pinned
+Pin to Top
+Unpin
+Option
+Choose a color
+Color
+Color temperature
+Settings…
+Settings
+Close Settings
+Quit NeoHM
+Open panel
+Home Assistant
+Address
+Access token
+Create a long-lived token in your Home Assistant profile.
+General
+Language
+System
+Open at login
+Starts NeoHM when you log in.
+NeoHM couldn't change whether it opens at login.
+Connect
+Connecting…
+Connect Home Assistant
+Enter your Home Assistant address and an access token to see your devices.
+Home Assistant rejected the access token.
+Home Assistant could not be reached.
+Preferences could not be saved.
+Preferences could not be read.
+The menu bar icon could not be created.
+The tray icon could not be created.
+Check for Updates
+Checking for updates…
+NeoHM is up to date
+This copy can't update itself
+Move NeoHM to the Applications folder to get updates.
+Install NeoHM with its installer to get updates.
+Install NeoHM with install.sh to get updates.
+Couldn't check for updates
+Couldn't install the update
+Try Again
+Install and Relaunch
+NeoHM relaunches once it's installed.
+Updates
+Check automatically
+With the switch on, NeoHM checks once a day and lets you know when a new version is out.
+Open Settings to install it.
+Settings, an update is available
+Download Update
+`)
 
-// textsJa are the messages without arguments in ja.
-var textsJa = i18n.NewTexts("NeoHMは、ローカルネットワーク上の Home Assistant に接続します。NeoHM日本語デバイスがありませんここに表示できるデバイスが Home Assistant にありません。室温電源エコモードモード風量おやすみ風向戻るオンオフ温度を下げる温度を上げる設定温度オフライン利用不可その他ピン留めトップにピン留めピン留めを外すオプション色を選択色色温度設定…設定設定を閉じるNeoHMを終了パネルを開くHome AssistantアドレスアクセストークンHome Assistant のプロフィールで長期トークンを作成します。一般言語システムに従うログイン時に開くログインすると NeoHM を起動します。ログイン時に開くかどうかを変更できませんでした。接続接続中…Home Assistant に接続Home Assistant のアドレスとアクセストークンを入力すると、デバイスが表示されます。Home Assistant がアクセストークンを拒否しました。Home Assistant に接続できませんでした。設定を保存できませんでした。設定を読み込めませんでした。メニューバーのアイコンを作成できませんでした。トレイのアイコンを作成できませんでした。アップデートを確認アップデートを確認中…NeoHM は最新ですこのコピーは自動でアップデートできませんNeoHM を“アプリケーション”フォルダに移動するとアップデートできます。インストーラで NeoHM をインストールするとアップデートできます。install.sh で NeoHM をインストールするとアップデートできます。アップデートを確認できませんでしたアップデートをインストールできませんでした再試行インストールして再起動インストールが終わると NeoHM が再起動します。アップデート自動で確認スイッチをオンにすると、NeoHM は 1 日に 1 回確認し、新しいバージョンが出たらお知らせします。設定を開いてインストールできます。設定、アップデートがありますアップデートをダウンロード",
-	[]uint16{
-		84, 5, 9, 30, 76, 6, 6, 15, 9, 6, 12, 6, 6, 6, 6, 18,
-		18, 12, 15, 12, 9, 12, 24, 21, 15, 12, 3, 9, 9, 6, 18, 14,
-		18, 14, 12, 24, 78, 6, 6, 21, 24, 49, 72, 6, 12, 24, 114, 66,
-		51, 42, 42, 69, 60, 27, 33, 21, 60, 102, 91, 84, 51, 63, 9, 33,
-		64, 18, 15, 132, 51, 42, 39,
-	})
+// textsJa are the messages without arguments in ja, one a line.
+var textsJa = i18n.NewTextLines(`
+NeoHMは、ローカルネットワーク上の Home Assistant に接続します。
+NeoHM
+日本語
+デバイスがありません
+ここに表示できるデバイスが Home Assistant にありません。
+室温
+電源
+エコモード
+モード
+風量
+おやすみ
+風向
+戻る
+オン
+オフ
+温度を下げる
+温度を上げる
+設定温度
+オフライン
+利用不可
+その他
+ピン留め
+トップにピン留め
+ピン留めを外す
+オプション
+色を選択
+色
+色温度
+設定…
+設定
+設定を閉じる
+NeoHMを終了
+パネルを開く
+Home Assistant
+アドレス
+アクセストークン
+Home Assistant のプロフィールで長期トークンを作成します。
+一般
+言語
+システムに従う
+ログイン時に開く
+ログインすると NeoHM を起動します。
+ログイン時に開くかどうかを変更できませんでした。
+接続
+接続中…
+Home Assistant に接続
+Home Assistant のアドレスとアクセストークンを入力すると、デバイスが表示されます。
+Home Assistant がアクセストークンを拒否しました。
+Home Assistant に接続できませんでした。
+設定を保存できませんでした。
+設定を読み込めませんでした。
+メニューバーのアイコンを作成できませんでした。
+トレイのアイコンを作成できませんでした。
+アップデートを確認
+アップデートを確認中…
+NeoHM は最新です
+このコピーは自動でアップデートできません
+NeoHM を“アプリケーション”フォルダに移動するとアップデートできます。
+インストーラで NeoHM をインストールするとアップデートできます。
+install.sh で NeoHM をインストールするとアップデートできます。
+アップデートを確認できませんでした
+アップデートをインストールできませんでした
+再試行
+インストールして再起動
+インストールが終わると NeoHM が再起動します。
+アップデート
+自動で確認
+スイッチをオンにすると、NeoHM は 1 日に 1 回確認し、新しいバージョンが出たらお知らせします。
+設定を開いてインストールできます。
+設定、アップデートがあります
+アップデートをダウンロード
+`)
 
-// textsKo are the messages without arguments in ko.
-var textsKo = i18n.NewTexts("NeoHM은 로컬 네트워크에 있는 Home Assistant에 연결합니다.NeoHM한국어기기 없음여기에 표시할 Home Assistant 기기가 없습니다.실내전원절전 모드모드풍량취침풍향뒤로켬끔온도 낮추기온도 높이기희망 온도오프라인사용할 수 없음기타고정됨상단에 고정고정 해제옵션색상 선택색상색온도설정…설정설정 닫기NeoHM 종료패널 열기Home Assistant주소액세스 토큰Home Assistant 프로필에서 장기 토큰을 만드세요.일반언어시스템 설정로그인 시 열기로그인하면 NeoHM을 시작합니다.로그인 시 열기 설정을 변경하지 못했습니다.연결연결 중…Home Assistant 연결Home Assistant 주소와 액세스 토큰을 입력하면 기기를 볼 수 있습니다.Home Assistant가 액세스 토큰을 거부했습니다.Home Assistant에 연결할 수 없습니다.환경설정을 저장할 수 없습니다.환경설정을 읽을 수 없습니다.메뉴 막대 아이콘을 만들 수 없습니다.트레이 아이콘을 만들 수 없습니다.업데이트 확인업데이트 확인 중…NeoHM이 최신 버전입니다이 사본은 스스로 업데이트할 수 없습니다NeoHM을 응용 프로그램 폴더로 옮기면 업데이트할 수 있습니다.설치 프로그램으로 NeoHM을 설치하면 업데이트할 수 있습니다.install.sh로 NeoHM을 설치하면 업데이트할 수 있습니다.업데이트를 확인할 수 없습니다업데이트를 설치할 수 없습니다다시 시도설치 후 다시 시작설치가 끝나면 NeoHM이 다시 시작됩니다.업데이트자동으로 확인스위치를 켜면 NeoHM이 하루에 한 번 확인하고 새 버전이 나오면 알려 줍니다.설정을 열어 설치하세요.설정, 업데이트 있음업데이트 다운로드",
-	[]uint16{
-		73, 5, 9, 13, 58, 6, 6, 13, 6, 6, 6, 6, 6, 3, 3, 16,
-		16, 13, 12, 20, 6, 9, 16, 13, 6, 13, 6, 9, 9, 6, 13, 12,
-		13, 14, 6, 16, 61, 6, 6, 16, 20, 41, 60, 6, 13, 21, 89, 57,
-		45, 43, 40, 51, 47, 19, 26, 31, 56, 82, 81, 69, 42, 42, 13, 24,
-		52, 12, 19, 101, 33, 27, 25,
-	})
+// textsKo are the messages without arguments in ko, one a line.
+var textsKo = i18n.NewTextLines(`
+NeoHM은 로컬 네트워크에 있는 Home Assistant에 연결합니다.
+NeoHM
+한국어
+기기 없음
+여기에 표시할 Home Assistant 기기가 없습니다.
+실내
+전원
+절전 모드
+모드
+풍량
+취침
+풍향
+뒤로
+켬
+끔
+온도 낮추기
+온도 높이기
+희망 온도
+오프라인
+사용할 수 없음
+기타
+고정됨
+상단에 고정
+고정 해제
+옵션
+색상 선택
+색상
+색온도
+설정…
+설정
+설정 닫기
+NeoHM 종료
+패널 열기
+Home Assistant
+주소
+액세스 토큰
+Home Assistant 프로필에서 장기 토큰을 만드세요.
+일반
+언어
+시스템 설정
+로그인 시 열기
+로그인하면 NeoHM을 시작합니다.
+로그인 시 열기 설정을 변경하지 못했습니다.
+연결
+연결 중…
+Home Assistant 연결
+Home Assistant 주소와 액세스 토큰을 입력하면 기기를 볼 수 있습니다.
+Home Assistant가 액세스 토큰을 거부했습니다.
+Home Assistant에 연결할 수 없습니다.
+환경설정을 저장할 수 없습니다.
+환경설정을 읽을 수 없습니다.
+메뉴 막대 아이콘을 만들 수 없습니다.
+트레이 아이콘을 만들 수 없습니다.
+업데이트 확인
+업데이트 확인 중…
+NeoHM이 최신 버전입니다
+이 사본은 스스로 업데이트할 수 없습니다
+NeoHM을 응용 프로그램 폴더로 옮기면 업데이트할 수 있습니다.
+설치 프로그램으로 NeoHM을 설치하면 업데이트할 수 있습니다.
+install.sh로 NeoHM을 설치하면 업데이트할 수 있습니다.
+업데이트를 확인할 수 없습니다
+업데이트를 설치할 수 없습니다
+다시 시도
+설치 후 다시 시작
+설치가 끝나면 NeoHM이 다시 시작됩니다.
+업데이트
+자동으로 확인
+스위치를 켜면 NeoHM이 하루에 한 번 확인하고 새 버전이 나오면 알려 줍니다.
+설정을 열어 설치하세요.
+설정, 업데이트 있음
+업데이트 다운로드
+`)
 
-// textsZhHans are the messages without arguments in zh-Hans.
-var textsZhHans = i18n.NewTexts("NeoHM 会连接本地网络中的 Home Assistant。NeoHM简体中文没有设备Home Assistant 中没有可以在这里显示的设备。室内电源节能模式模式风速睡眠风向返回开关降低温度升高温度目标温度离线不可用其他置顶置顶取消置顶选项选择颜色颜色色温设置…设置关闭设置退出 NeoHM打开面板Home Assistant地址访问令牌在 Home Assistant 个人资料页创建长期令牌。通用语言跟随系统登录时打开登录后自动启动 NeoHM。无法更改 NeoHM 是否在登录时打开。连接正在连接…连接 Home Assistant填写 Home Assistant 地址和访问令牌，即可查看你的设备。Home Assistant 拒绝了访问令牌。无法连接 Home Assistant。无法保存偏好设置。无法读取偏好设置。无法创建菜单栏图标。无法创建托盘图标。检查更新正在检查更新…NeoHM 已是最新版本此副本无法自行更新将 NeoHM 移到“应用程序”文件夹后即可更新。使用安装程序安装 NeoHM 后即可更新。使用 install.sh 安装 NeoHM 后即可更新。无法检查更新无法安装更新重试安装并重新启动安装完成后 NeoHM 将重新启动。更新自动检查打开开关后，NeoHM 每天检查一次，有新版本时通知你。打开设置即可安装。设置，有可用更新下载更新",
-	[]uint16{
-		51, 5, 12, 12, 57, 6, 6, 12, 6, 6, 6, 6, 6, 3, 3, 12,
-		12, 12, 6, 9, 6, 6, 6, 12, 6, 12, 6, 6, 9, 6, 12, 12,
-		12, 14, 6, 12, 55, 6, 6, 12, 15, 30, 46, 6, 15, 21, 73, 39,
-		30, 27, 27, 30, 27, 12, 21, 24, 27, 61, 49, 49, 18, 18, 6, 21,
-		40, 6, 12, 72, 27, 24, 12,
-	})
+// textsZhHans are the messages without arguments in zh-Hans, one a line.
+var textsZhHans = i18n.NewTextLines(`
+NeoHM 会连接本地网络中的 Home Assistant。
+NeoHM
+简体中文
+没有设备
+Home Assistant 中没有可以在这里显示的设备。
+室内
+电源
+节能模式
+模式
+风速
+睡眠
+风向
+返回
+开
+关
+降低温度
+升高温度
+目标温度
+离线
+不可用
+其他
+置顶
+置顶
+取消置顶
+选项
+选择颜色
+颜色
+色温
+设置…
+设置
+关闭设置
+退出 NeoHM
+打开面板
+Home Assistant
+地址
+访问令牌
+在 Home Assistant 个人资料页创建长期令牌。
+通用
+语言
+跟随系统
+登录时打开
+登录后自动启动 NeoHM。
+无法更改 NeoHM 是否在登录时打开。
+连接
+正在连接…
+连接 Home Assistant
+填写 Home Assistant 地址和访问令牌，即可查看你的设备。
+Home Assistant 拒绝了访问令牌。
+无法连接 Home Assistant。
+无法保存偏好设置。
+无法读取偏好设置。
+无法创建菜单栏图标。
+无法创建托盘图标。
+检查更新
+正在检查更新…
+NeoHM 已是最新版本
+此副本无法自行更新
+将 NeoHM 移到“应用程序”文件夹后即可更新。
+使用安装程序安装 NeoHM 后即可更新。
+使用 install.sh 安装 NeoHM 后即可更新。
+无法检查更新
+无法安装更新
+重试
+安装并重新启动
+安装完成后 NeoHM 将重新启动。
+更新
+自动检查
+打开开关后，NeoHM 每天检查一次，有新版本时通知你。
+打开设置即可安装。
+设置，有可用更新
+下载更新
+`)
 
-// textsZhHant are the messages without arguments in zh-Hant.
-var textsZhHant = i18n.NewTexts("NeoHM 會連線到區域網路中的 Home Assistant。NeoHM繁體中文沒有裝置Home Assistant 中沒有可以在這裡顯示的裝置。室內電源節能模式模式風速睡眠風向返回開關降低溫度提高溫度目標溫度離線無法使用其他置頂置頂取消置頂選項選擇顏色顏色色溫設定…設定關閉設定結束 NeoHM打開面板Home Assistant網址存取權杖在 Home Assistant 個人資料頁建立長期權杖。一般語言跟隨系統登入時打開登入後自動啟動 NeoHM。無法更改 NeoHM 是否在登入時打開。連線正在連線…連線到 Home Assistant填寫 Home Assistant 網址和存取權杖，即可查看你的裝置。Home Assistant 拒絕了存取權杖。無法連線到 Home Assistant。無法儲存偏好設定。無法讀取偏好設定。無法建立選單列圖示。無法建立系統匣圖示。檢查更新正在檢查更新…NeoHM 已是最新版本此副本無法自行更新將 NeoHM 移到「應用程式」檔案夾後即可更新。使用安裝程式安裝 NeoHM 後即可更新。使用 install.sh 安裝 NeoHM 後即可更新。無法檢查更新無法安裝更新再試一次安裝並重新啟動安裝完成後 NeoHM 將重新啟動。更新自動檢查開啟開關後，NeoHM 每天檢查一次，有新版本時通知你。打開設定即可安裝。設定，有可用的更新下載更新",
-	[]uint16{
-		54, 5, 12, 12, 57, 6, 6, 12, 6, 6, 6, 6, 6, 3, 3, 12,
-		12, 12, 6, 12, 6, 6, 6, 12, 6, 12, 6, 6, 9, 6, 12, 12,
-		12, 14, 6, 12, 55, 6, 6, 12, 15, 30, 46, 6, 15, 24, 73, 39,
-		33, 27, 27, 30, 30, 12, 21, 24, 27, 61, 49, 49, 18, 18, 12, 21,
-		40, 6, 12, 72, 27, 27, 12,
-	})
+// textsZhHant are the messages without arguments in zh-Hant, one a line.
+var textsZhHant = i18n.NewTextLines(`
+NeoHM 會連線到區域網路中的 Home Assistant。
+NeoHM
+繁體中文
+沒有裝置
+Home Assistant 中沒有可以在這裡顯示的裝置。
+室內
+電源
+節能模式
+模式
+風速
+睡眠
+風向
+返回
+開
+關
+降低溫度
+提高溫度
+目標溫度
+離線
+無法使用
+其他
+置頂
+置頂
+取消置頂
+選項
+選擇顏色
+顏色
+色溫
+設定…
+設定
+關閉設定
+結束 NeoHM
+打開面板
+Home Assistant
+網址
+存取權杖
+在 Home Assistant 個人資料頁建立長期權杖。
+一般
+語言
+跟隨系統
+登入時打開
+登入後自動啟動 NeoHM。
+無法更改 NeoHM 是否在登入時打開。
+連線
+正在連線…
+連線到 Home Assistant
+填寫 Home Assistant 網址和存取權杖，即可查看你的裝置。
+Home Assistant 拒絕了存取權杖。
+無法連線到 Home Assistant。
+無法儲存偏好設定。
+無法讀取偏好設定。
+無法建立選單列圖示。
+無法建立系統匣圖示。
+檢查更新
+正在檢查更新…
+NeoHM 已是最新版本
+此副本無法自行更新
+將 NeoHM 移到「應用程式」檔案夾後即可更新。
+使用安裝程式安裝 NeoHM 後即可更新。
+使用 install.sh 安裝 NeoHM 後即可更新。
+無法檢查更新
+無法安裝更新
+再試一次
+安裝並重新啟動
+安裝完成後 NeoHM 將重新啟動。
+更新
+自動檢查
+開啟開關後，NeoHM 每天檢查一次，有新版本時通知你。
+打開設定即可安裝。
+設定，有可用的更新
+下載更新
+`)
 
 // texts returns the messages without arguments in lang, nil for a
 // language the catalog lacks.
