@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/oneo-dev/neohm/releases/latest"><img alt="版本" src="https://img.shields.io/github/v/release/oneo-dev/neohm?label=%E7%89%88%E6%9C%AC"></a>
-  <a href="https://oneo-dev.github.io/neohm/"><img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-NeoHM-0969da"></a>
+  <a href="https://apps.oneo.me/zh/neohm/"><img alt="官网" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-NeoHM-0969da"></a>
   <a href="../../LICENSE"><img alt="许可证" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-blue"></a>
 </p>
 
@@ -102,10 +102,6 @@ go tool nsgo build                # this system's app and installer in ../dist
 ```
 
 修改代码前请阅读 [ARCHITECTURE.md](../../ARCHITECTURE.md)，协作规则见 [AGENTS.md](../../AGENTS.md)。
-
-### 官网
-
-官网位于 [apps.oneo.me/zh/neohm](https://apps.oneo.me/zh/neohm/)。`website/` 只存放把旧地址重定向到新官网的静态页面，向 `main` 推送其中的改动后，会自动部署到 GitHub Pages。
 
 ### 发布
 

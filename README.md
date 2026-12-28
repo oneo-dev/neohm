@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/oneo-dev/neohm/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/oneo-dev/neohm"></a>
-  <a href="https://oneo-dev.github.io/neohm/"><img alt="Website" src="https://img.shields.io/badge/Website-NeoHM-0969da"></a>
+  <a href="https://apps.oneo.me/neohm/"><img alt="Website" src="https://img.shields.io/badge/Website-NeoHM-0969da"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
@@ -102,10 +102,6 @@ go tool nsgo build                # this system's app and installer in ../dist
 ```
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) before changing code and [AGENTS.md](AGENTS.md) for the working rules.
-
-### Website
-
-The website is at [apps.oneo.me/neohm](https://apps.oneo.me/neohm/). `website/` holds only the static pages that redirect its old address there, and pushing changes to them to `main` deploys them to GitHub Pages.
 
 ### Releasing
 

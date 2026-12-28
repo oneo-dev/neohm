@@ -16,9 +16,8 @@ NeoHM shows and controls the devices of one Home Assistant instance from a panel
 | `source/locales/` | YAML catalogs and the Go code generated from them |
 | `source/icons/` | App icon as an Icon Composer project and a PNG; `AppIcon-1` and `AppIcon-2` are unused alternatives |
 | `source/nsgo.yaml` | App identity, packaging, update key and build targets |
-| `docs/public/<lang>/` | User documentation in five languages, which apps.oneo.me reads from `main` when it builds |
-| `website/` | Static pages that redirect the old website to https://apps.oneo.me/neohm/ |
-| `.github/workflows/` | Release builds on a version tag, and the redirect pages' deployment |
+| `docs/public/<lang>/` | User documentation in five languages, which https://apps.oneo.me/neohm/ reads from `main` when it builds |
+| `.github/workflows/` | Release builds on a version tag |
 
 ## Boundaries
 
