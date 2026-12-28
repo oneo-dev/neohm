@@ -17,8 +17,8 @@ NeoHM shows and controls the devices of one Home Assistant instance from a panel
 | `source/icons/` | App icon as an Icon Composer project and a PNG; `AppIcon-1` and `AppIcon-2` are unused alternatives |
 | `source/nsgo.yaml` | App identity, packaging, update key and build targets |
 | `docs/public/<lang>/` | User documentation in five languages, which apps.oneo.me reads from `main` when it builds |
-| `website/` | Landing page, a React and Vite app independent of the Go build |
-| `.github/workflows/` | Release builds on a version tag, and the website's deployment |
+| `website/` | Static pages that redirect the old website to https://apps.oneo.me/neohm/ |
+| `.github/workflows/` | Release builds on a version tag, and the redirect pages' deployment |
 
 ## Boundaries
 
@@ -59,7 +59,6 @@ NeoHM shows and controls the devices of one Home Assistant instance from a panel
 | --- | --- |
 | `go test ./...` | Clients, device semantics and arrangement in `internal/ha`; pages driven without a window |
 | `go tool nsgo test -target macos` | The same page tests in a native macOS window |
-| `bun run build` in `website/` | The website's types and bundle |
 
 To review the interface, render its pages to PNG from `source/`. Glass surfaces come out opaque white with `-offscreen`, or whenever macOS cannot composite the test window:
 

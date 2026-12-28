@@ -28,8 +28,8 @@
 </p>
 
 <p align="center">
-  <img src="../../website/src/assets/screens/zh-Hans/home.webp" alt="按房间分组的设备" width="360">
-  <img src="../../website/src/assets/screens/zh-Hans/panel.webp" alt="空调控制界面" width="360">
+  <img src="../images/zh/home.webp" alt="按房间分组的设备" width="360">
+  <img src="../images/zh/panel.webp" alt="空调控制界面" width="360">
 </p>
 
 ## 功能
@@ -105,14 +105,7 @@ go tool nsgo build                # this system's app and installer in ../dist
 
 ### 官网
 
-官网使用 [Bun](https://bun.sh) 构建。向 `main` 推送 `website/` 中的改动后，会自动部署到 GitHub Pages。
-
-```sh
-cd website
-bun install       # once
-bun run dev       # local preview
-bun run build     # static site in dist
-```
+官网位于 [apps.oneo.me/zh/neohm](https://apps.oneo.me/zh/neohm/)。`website/` 只存放把旧地址重定向到新官网的静态页面，向 `main` 推送其中的改动后，会自动部署到 GitHub Pages。
 
 ### 发布
 

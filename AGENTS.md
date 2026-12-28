@@ -5,7 +5,7 @@ NeoHM is a menu bar app for macOS, and a tray app for Windows and Linux, that co
 ## Principles
 
 - Keep all Go code, `nsgo.yaml` and YAML message catalogs in `source/`; run Go and NSGo commands there. Keep internal documentation at the repository root and under `docs/`, and user documentation in `docs/public/`.
-- Keep the website's React and Vite sources in `website/`; run Bun commands there.
+- Keep only the static pages that redirect the old website to https://apps.oneo.me/neohm/ in `website/`.
 - Prefer `nsgo/ui` semantic components styled through `neohmTheme` over custom widgets; use `nsgo/base` and `core.Canvas` only for NeoHM-specific remote controls and device scenes.
 - Add user-visible text to every `source/locales/<tag>.yaml` catalog (keeping Korean dependency supplies in `source/locales/ko.yaml`), then run `go tool nsgo i18n`.
 
