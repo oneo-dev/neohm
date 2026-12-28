@@ -4,7 +4,7 @@ NeoHM is a menu bar app for macOS, and a tray app for Windows and Linux, that co
 
 ## Principles
 
-- Keep all Go code, `nsgo.yaml` and YAML message catalogs in `source/`; run Go and NSGo commands there. Keep internal documentation at the repository root and under `docs/`.
+- Keep all Go code, `nsgo.yaml` and YAML message catalogs in `source/`; run Go and NSGo commands there. Keep internal documentation at the repository root and under `docs/`, and user documentation in `docs/public/`.
 - Keep the website's React and Vite sources in `website/`; run Bun commands there.
 - Prefer `nsgo/ui` semantic components styled through `neohmTheme` over custom widgets; use `nsgo/base` and `core.Canvas` only for NeoHM-specific remote controls and device scenes.
 - Add user-visible text to every `source/locales/<tag>.yaml` catalog (keeping Korean dependency supplies in `source/locales/ko.yaml`), then run `go tool nsgo i18n`.
@@ -29,6 +29,9 @@ From `source/`, run `go tool nsgo check`, `go test ./...`, and `go tool nsgo tes
 - Head `changelog.d/` fragments with Keep a Changelog `###` types (`Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`), never edit `CHANGELOG.md` directly for unreleased work, and group related changes into one fragment.
 - At release time, rewrite `CHANGELOG.md` from `changelog.d/` as one flat, scannable release section and delete the consumed fragments.
 - Do not add roadmap files in the repository; track planned work and gaps in GitHub Issues.
-- Keep `README.md` at the root and `docs/readme/README.zh-CN.md` (plus any other `docs/readme/README.<lang>.md`) equivalent; everything else, including code comments, is English.
+- Keep `README.md` at the root and `docs/readme/README.zh-CN.md` (plus any other `docs/readme/README.<lang>.md`) equivalent.
+- Keep `docs/public/<lang>/` equivalent in `en`, `zh`, `zh-tw`, `ja` and `ko`: the same pages, sections and code blocks. Write `en` first, then translate from it.
+- Name interface text in `docs/public/` as `source/locales/` does in that language, and update the pages when it or the behavior they describe changes.
+- Write everything else, including code comments, in English.
 - Keep documentation on the code branch and reconcile it during merges.
 - In summaries and release notes, describe only what was added, changed or removed; omit testing details unless asked.
