@@ -246,8 +246,8 @@ func sliderRow(cx *core.Scope, s sliderOpts) core.Node {
 						Variant:   ui.IconButtonFilled,
 						Size:      44,
 						IconSize:  18,
-						Fill:      ui.Fixed(rgba(255, 255, 255, 0.08)),
-						Tint:      ui.Fixed(ink),
+						Fill:      func() core.Color { return rgba(255, 255, 255, 0.08) },
+						Tint:      func() core.Color { return ink },
 						Disabled:  lowerDisabled,
 						OnPress: func() {
 							s.Set(max(s.Min(), s.Value()-s.Step()))
@@ -296,8 +296,8 @@ func sliderRow(cx *core.Scope, s sliderOpts) core.Node {
 						Variant:   ui.IconButtonFilled,
 						Size:      44,
 						IconSize:  18,
-						Fill:      ui.Fixed(rgba(255, 255, 255, 0.08)),
-						Tint:      ui.Fixed(ink),
+						Fill:      func() core.Color { return rgba(255, 255, 255, 0.08) },
+						Tint:      func() core.Color { return ink },
 						Disabled:  raiseDisabled,
 						OnPress: func() {
 							s.Set(min(s.Max(), s.Value()+s.Step()))

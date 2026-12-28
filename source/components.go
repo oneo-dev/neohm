@@ -48,18 +48,11 @@ func rgba(r, g, b uint8, a float32) core.Color {
 }
 
 func withAlpha(c core.Color, a float32) core.Color {
-	return core.RGBA(uint32(c>>8), a)
+	return c.WithAlpha(a)
 }
 
 func mixColor(a, b core.Color, t float32) core.Color {
-	t = min(max(t, 0), 1)
-	ar, ag, ab, aa := float32(a>>24&0xff), float32(a>>16&0xff), float32(a>>8&0xff), float32(a&0xff)
-	br, bg, bb, ba := float32(b>>24&0xff), float32(b>>16&0xff), float32(b>>8&0xff), float32(b&0xff)
-	r := uint32(math.Round(float64(ar + (br-ar)*t)))
-	g := uint32(math.Round(float64(ag + (bg-ag)*t)))
-	bl := uint32(math.Round(float64(ab + (bb-ab)*t)))
-	al := uint32(math.Round(float64(aa + (ba-aa)*t)))
-	return core.Color(r<<24 | g<<16 | bl<<8 | al)
+	return a.Mix(b, min(max(t, 0), 1))
 }
 
 // luminance is the WCAG relative luminance of c, from 0 to 1.

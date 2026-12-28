@@ -275,7 +275,7 @@ func (a *application) updatesGroup(cx *core.Scope) core.Node {
 				},
 			},
 			ui.FormRow{
-				Leading:      badge(cx, lucide.Clock, ui.Fixed(accent)),
+				Leading:      badge(cx, lucide.Clock, func() core.Color { return accent }),
 				LeadingWidth: badgeSize,
 				TitleFunc:    func() string { return locales.AutoCheckUpdates(cx) },
 				MinHeight:    54,
