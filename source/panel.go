@@ -257,7 +257,7 @@ func (a *application) climatePage(cx *core.Scope, radius func() core.Points, win
 			a.climateTiles(cx),
 		},
 	}
-	return pageFrame(cx, radius, windowDrag, nil, header, content)
+	return pageFrame(cx, "climate", radius, windowDrag, nil, header, content)
 }
 
 func (a *application) climateHeader(cx *core.Scope) core.Node {

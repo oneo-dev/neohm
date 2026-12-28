@@ -62,6 +62,7 @@ type application struct {
 	registry    *ha.Registry
 	reorder     *reorder
 	homeScrollY core.Points
+	homeScroll  *core.Ref // Home's scroll view as last built
 
 	// Optimistic holds per entity ID.
 	holds map[string]*hold

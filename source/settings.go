@@ -62,7 +62,7 @@ func (a *application) settingsPage(cx *core.Scope, radius func() core.Points, wi
 			},
 		},
 	)
-	return pageFrame(cx, radius, windowDrag, scrollRef, header, content)
+	return pageFrame(cx, "settings", radius, windowDrag, scrollRef, header, content)
 }
 
 func (a *application) connectionGroup(cx *core.Scope) core.Node {

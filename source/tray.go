@@ -266,6 +266,9 @@ func (a *application) showWindow() {
 func (a *application) resetPanel() {
 	a.detail, a.device, a.settingsOpen = false, "", !a.configured()
 	a.homeScrollY = 0
+	if a.homeScroll != nil {
+		a.homeScroll.ScrollTo(core.Point{}, false) // Home may be showing already
+	}
 	a.follow()
 	a.bumpNav()
 }

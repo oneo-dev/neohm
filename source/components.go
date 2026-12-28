@@ -128,12 +128,15 @@ func glassStyle(tint core.Color, radius core.Points, interactive bool) core.Styl
 
 // pageFrame builds a page whose floating header sits over content that reaches
 // the top edge and blurs softly behind the header via EdgeEffects + EdgeBar.
-func pageFrame(cx *core.Scope, radius func() core.Points, windowDrag bool, scrollRef *core.Ref, header core.Node, content core.Node) core.Node {
+// id tells the page apart from the others: the panel's core.Dynamic would
+// otherwise reuse the last page's views, with their scroll offset and focus.
+func pageFrame(cx *core.Scope, id string, radius func() core.Points, windowDrag bool, scrollRef *core.Ref, header core.Node, content core.Node) core.Node {
 	drag := core.WindowDragInherit
 	if windowDrag {
 		drag = core.WindowDragOn
 	}
 	return core.View{
+		TestID: "page-" + id,
 		StyleFunc: func() core.Style {
 			r := core.Points(0)
 			if radius != nil {
